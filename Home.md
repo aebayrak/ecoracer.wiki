@@ -1,6 +1,6 @@
 Welcome to the EcoRacer wiki!
 
-The project source code is document with JSDoc style comments, providing low level details and type hints for IDEs. This wiki covers the project at a high level, and is divided into broad subject oriented sections.
+The project source code is documented with JSDoc style comments, providing low level details and type hints for IDEs. This wiki covers the project at a high level and is divided into broad subject-oriented sections.
 
 # User Interface Workflow
 
@@ -77,21 +77,25 @@ the code and assets are organized in appropriately named folders
 
 The project makes use of a few 3rd party libraries.
 
-### jQuery 1.10.2 and jQueryMobile 1.4.3.
-When this project was started in the mid 2000s these were essential libraries to get cross browser consistency. These libraries are used to support the traversal and manipulation of the DOM using shorthand syntax, as well as working with event handlers.
+### jQuery version 3.7.1
+[jQuery](https://api.jquery.com/) is used throughout the project for a handful of functions, the key ones in use are:
+* `$().show()` and `$().hide()` to show and hide elements.
+* `$().removeClass()` and `$().addClass()` to manipulate the class list of an element for CSS effects.
+* `$().html()` to update the inner HTML values of elements.
+* `$().on()` to attach and handle events on elements.
+* `$.get()` and `$.post()` to handle server communications.
 
-This is used throughout the project.
+### D3 version 3.4.11
 
-### D3 (3.4.11?)
-This is a data visualization library, simplifying the process of taking data and converting to visualization using native HTML capabilities.
-D3 is used to plot graphs at the end of the game to show the user a history of their driving strategy's efficiency.
+[D3.js](https://d3js.org/what-is-d3) is a data visualization library, simplifying the process of taking data and converting to visualization using native HTML capabilities. D3 is used to plot graphs at the end of the game to show the user a history of their driving strategy's efficiency.
 
-The library is used in `design.js` and `submit.js`
+The library is used in `design.js` to render the rotating gears and in `server.js` to render the history plot of user actions during game play.
 
 ### Chipmunk-js (unspecified version)
-This is a 2D physics engine used to manage the model for vehicle and road interactions. This library is used to set up the vehicle and road in the physics engine and then render the output through function callback hooks.
+[Chipmunk-js](https://github.com/josephg/Chipmunk-js) is a 2D physics/game engine used to manage the model for vehicle and road interactions. Its full API can be decuded from [here](https://chipmunk-physics.net/release/Chipmunk-6.x/Chipmunk-6.1.1-Docs/) and [here](https://chipmunk-physics.net/release/Chipmunk-6.x/Chipmunk-6.1.1-API-Reference/). This library is used to set up the vehicles, sensors, and road in the physics engine and then render the output through function callback hooks. The library is used primarily these files:
 
-The library is used in `extra.js` and `main.js`
+* `game-physics.js` where road and sensor objects are added, and game engine time is advanced
+* `player.js` where vehicle components are added to the game engine
 
 ## Process & Tools
 > [!NOTE]
